@@ -10,3 +10,6 @@ on:
 jobs:
     build:
      runs-on: ubuntu-latest
+     steps:
+      - name: Build the application
+        run: echo "checkout the application"
