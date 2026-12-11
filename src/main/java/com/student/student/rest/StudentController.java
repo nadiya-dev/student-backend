@@ -6,6 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class StudentController {
 
     public String print(){
-        return "Hello World";
+        return "Hello World test";
     }
 }
