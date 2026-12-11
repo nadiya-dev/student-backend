@@ -16,7 +16,6 @@ jobs:
      steps:
        # Step 1: Checkout source code
        - name: Checkout the application
-         run: echo "Checkout the application"
          uses: actions/checkout@v4
 
        # Step 2: Install Java version
