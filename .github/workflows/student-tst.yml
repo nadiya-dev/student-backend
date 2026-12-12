@@ -32,6 +32,10 @@ jobs:
       - name: Set Maven permissions
         run: chmod +x mvnw
 
-      # Step 4: Build Spring Boot application
+      # Step 4: Check Maven version
+      - name: Check Maven version
+        run: ./mvnw --version
+
+      # Step 5: Build Spring Boot application
       - name: Build Spring Boot application
         run: ./mvnw clean install
