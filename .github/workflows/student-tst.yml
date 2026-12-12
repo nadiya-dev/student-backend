@@ -26,8 +26,7 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Set Maven permissions
-        run: chmod +x mvnw
+
 
       - name: Check Maven Wrapper configuration
         run: |
@@ -36,8 +35,5 @@ jobs:
           cat .mvn/wrapper/maven-wrapper.properties
           head -20 mvnw
 
-      - name: Check Maven version
-        run: ./mvnw --version
-
       - name: Build Spring Boot application
-        run: ./mvnw clean install -DskipTests
+        run: mvn clean install -DskipTests
