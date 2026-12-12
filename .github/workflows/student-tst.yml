@@ -1,31 +1,37 @@
 name: student-app
+
 on:
   push:
     branches:
       - main
       - develop
+
   pull_request:
     branches:
       - main
       - develop
 
 jobs:
-    build:
-     runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-     steps:
-       # Step 1: Checkout source code
-       - name: Checkout the application
-         uses: actions/checkout@v4
+    steps:
+      # Step 1: Checkout source code
+      - name: Checkout the application
+        uses: actions/checkout@v4
 
-       # Step 2: Install Java version
-       - name: Set up JDK 21
-         uses: actions/setup-java@v5
-         with:
-           java-version: '21'
-           distribution: 'temurin'
-           cache: maven
+      # Step 2: Install Java version
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
 
-       # Step 3: for dependencies
-       - name: Build Spring Boot application
-         run: ./mvnw clean install
+      # Step 3: Fix Maven Wrapper permission
+      - name: Set Maven permissions
+        run: chmod +x mvnw
+
+      # Step 4: Build Spring Boot application
+      - name: Build Spring Boot application
+        run: ./mvnw clean install
