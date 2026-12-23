@@ -1,36 +1,31 @@
-# Name of the GitHub Actions workflow
-name: student-app
+# name of the application
 
-# Define when the workflow should execute
+name: Student application
+# Define when the workflow to be executed
+
 on:
   # Trigger workflow whenever code is pushed to main or develop
   push:
     branches:
       - main
       - develop
-
-  # Trigger workflow whenever a pull request targets main or develop
+# Trigger workflow whenever a pull request targets main or develop
   pull_request:
     branches:
       - main
       - develop
-
-# Define the jobs to execute
+  # Define the job executes
 jobs:
-  # Build job
-  build:
-    # Run the job on an Ubuntu Linux environment
-    runs-on: ubuntu-latest
+    build:
+      runs-on: ubuntu-latest
 
-    # Steps executed inside the build job
     steps:
-
-      # Step 1: Download source code from GitHub repository
-      - name: Checkout the application
+      #step1 checkout the application
+      - name: checkout the application
         uses: actions/checkout@v4
 
-      # Step 2: Install and configure Java Development Kit 21
-      - name: Set up JDK 21
+      #step2 set java version
+      - name: install and configure java version
         uses: actions/setup-java@v5
         with:
           java-version: '21'
@@ -38,8 +33,10 @@ jobs:
           # Cache Maven dependencies to speed up future builds
           cache: maven
 
-      # Step 3: Build the Spring Boot application using Maven
-      - name: Build Spring Boot application
-        # Clean previous build files, compile and package the application.
-        # Skip test execution temporarily.
+     # step3 Build the Spring Boot application using Maven
+      - name: Spring Boot application using Maven dependencies
         run: mvn clean install -DskipTests
+
+
+
+
