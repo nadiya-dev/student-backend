@@ -16,15 +16,15 @@ on:
       - develop
   # Define the job executes
 jobs:
-    build:
-      runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
     steps:
-      #step1 checkout the application
+      # step1 checkout the application
       - name: checkout the application
         uses: actions/checkout@v4
 
-      #step2 set java version
+      # step2 set java version
       - name: install and configure java version
         uses: actions/setup-java@v5
         with:
@@ -33,10 +33,6 @@ jobs:
           # Cache Maven dependencies to speed up future builds
           cache: maven
 
-     # step3 Build the Spring Boot application using Maven
+      # step3 Build the Spring Boot application using Maven
       - name: Spring Boot application using Maven dependencies
         run: mvn clean install -DskipTests
-
-
-
-
